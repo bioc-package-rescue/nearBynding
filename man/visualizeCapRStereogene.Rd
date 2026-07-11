@@ -41,7 +41,7 @@ limits. Cannot exceed wSize/2 from write_config. Default (-100, 100)}
 limits. Optional}
 
 \item{error}{A numeric value that determines the number of standard
-deviations to show in the error bar. Default 1}
+deviations to show in the error bar. Default 3}
 
 \item{nShuffle}{Relevant if multiple protein files are input and background
 error has been calculated. It is the number of iterations used to derive

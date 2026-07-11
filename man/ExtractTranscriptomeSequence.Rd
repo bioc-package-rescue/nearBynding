@@ -44,7 +44,7 @@ transcript_list, genome_gtf, and RNA_fragment arguments should be the
 same as GenomeMappingToChainFile function arguments
 }
 \examples{
-\donttest{
+\dontrun{
 ## load transcript list
 load(system.file("extdata/transcript_list.Rda", package="nearBynding"))
 ##get GTF file

@@ -10,7 +10,7 @@
 #' @param Rscript Write R script for the result presentation. Equivalent to -r
 #' argument in StereoGene. Default FALSE
 #' @param silent Provides an output when Stereogene is run. Equivalent
-#' to -s or -silent argument in StereoGene.Default TRUUE
+#' to -s or -silent argument in StereoGene. Default TRUE
 #' @param na_noise Use NA values as unknown and fill them with noise. Equivalent
 #' to -NA argument in StereoGene. Default FALSE
 #' @param bin Bin size for input averaging; an integer. Default 1

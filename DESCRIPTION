@@ -63,5 +63,5 @@ Collate: 'assessGrouping.R'
         'symmetryCapR.R'
         'symmetryContext.R'
 	'zzz.R'
-RoxygenNote: 7.1.1
 PackageStatus: Deprecated
+Config/roxygen2/version: 8.0.0

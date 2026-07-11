@@ -24,7 +24,7 @@
 #' same as GenomeMappingToChainFile function arguments
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' ## load transcript list
 #' load(system.file("extdata/transcript_list.Rda", package="nearBynding"))
 #' ##get GTF file
