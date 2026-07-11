@@ -39,7 +39,6 @@
 #'
 #' @importFrom S4Vectors elementMetadata
 #' @importFrom Seqinfo seqnames
-#' @importFrom plyranges filter
 #' @importFrom utils write.table read.table
 #' @importFrom dplyr filter
 #' @importFrom rlang .data
@@ -56,7 +55,7 @@ ExtractTranscriptomeSequence <- function(transcript_list,
         return("Please provide a genome GTF file via the genome_gtf parameter.")
     } else {
         gtf <- import(genome_gtf)
-        gtf <- with(gtf, plyranges::filter(gtf, type == RNA_fragment))
+        gtf <- gtf[gtf$type == RNA_fragment]
         gtf_transcripts <- gtf[(elementMetadata(gtf)[,
                                         "transcript_id"] %in% transcript_list)]
         input_bed <- paste0(exome_prefix, ".bed")

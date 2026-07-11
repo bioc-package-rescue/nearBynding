@@ -43,7 +43,6 @@
 #'
 #' @importFrom magrittr '%>%'
 #' @importFrom S4Vectors elementNROWS
-#' @importFrom plyranges bind_ranges
 #' @importFrom GenomicRanges countOverlaps
 #' @importFrom utils read.delim
 #' @importFrom rtracklayer import
@@ -87,7 +86,7 @@ liftOverToExomicBG <- function(input,
                                     as.character(liftOver_plus@seqnames))]
     liftOver_minus <- liftOver_minus[grepl("minus",
                                     as.character(liftOver_minus@seqnames))]
-    liftOver <- bind_ranges(liftOver_minus, liftOver_plus)
+    liftOver <- c(liftOver_minus, liftOver_plus)
     # must re-introduce chromosome lengths into seqinfo
     seq_info <- read.delim(chrom_size, header = FALSE)
     colnames(seq_info) <- c("chr", "length")
