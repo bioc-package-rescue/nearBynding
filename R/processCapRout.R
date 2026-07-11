@@ -101,7 +101,7 @@ processCapRout <- function(CapR_outfile,
             corresponds to the folded CapR transcripts.")
     }
     gtf <- import(genome_gtf)
-    gtf <- with(gtf, plyranges::filter(gtf, type == RNA_fragment))
+    gtf <- gtf[gtf$type == RNA_fragment]
     # write bedgraph file for each transcript
     # create bedGraph for each structure separately
     bg_shell <- as.data.frame(matrix(NA, ncol = 4, nrow = sum(chr_size$V2)))

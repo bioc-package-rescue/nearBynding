@@ -87,7 +87,7 @@ GenomeMappingToChainFile <- function(genome_gtf,
         }
     }
     gtf <- import(genome_gtf)
-    gtf <- with(gtf, plyranges::filter(gtf, type == RNA_fragment))
+    gtf <- gtf[gtf$type == RNA_fragment]
     gtf_transcripts <- gtf[(elementMetadata(gtf)[,"transcript_id"] %in%
         transcript_list)]
     if (verbose == TRUE) {
@@ -108,9 +108,8 @@ GenomeMappingToChainFile <- function(genome_gtf,
             if (verbose == TRUE) {
                 print(paste("Chromosome", chr,"strand", str, "starting"))
             }
-            gtf_hold <- gtf_transcripts %>% plyranges::filter(
-                strand == str,
-                seqnames == chr)
+            gtf_hold <- gtf_transcripts[strand(gtf_transcripts) == str &
+                                        seqnames(gtf_transcripts) == chr]
             # in case of chromosomes without data on one strand
             if (length(ranges(gtf_hold)) == 0) {next}
             length_chr <- sum(width(ranges(gtf_hold)))
